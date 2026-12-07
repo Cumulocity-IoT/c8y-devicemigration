@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CoreModule } from '@c8y/ngx-components';
 
 import type { GridRow } from './rows';
@@ -21,6 +21,7 @@ import type { GridRow } from './rows';
   selector: 'c8y-device-migration-revert-expired',
   standalone: true,
   imports: [CommonModule, CoreModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <c8y-modal
       [title]="'Undo no longer possible' | translate"

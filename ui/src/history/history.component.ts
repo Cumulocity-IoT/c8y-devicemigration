@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   BottomDrawerService,
   C8yTranslatePipe,
@@ -80,6 +80,7 @@ import { TimestampCellComponent } from './timestamp-cell.component';
   // Both are pipes, injected so a row can be built as text; a pipe has to be
   // provided to be injectable.
   providers: [C8yTranslatePipe, DatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       /* Running text, kept to a readable measure rather than the width of the

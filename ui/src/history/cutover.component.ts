@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { C8yTranslatePipe, CoreModule } from '@c8y/ngx-components';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 
@@ -37,6 +37,7 @@ import { explain, type Failure, type GridRow } from './rows';
   // A pipe has to be provided to be injectable, and the labels below are built
   // as text rather than rendered through the template.
   providers: [C8yTranslatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <c8y-modal
       [title]="'Move the trust anchor?' | translate"

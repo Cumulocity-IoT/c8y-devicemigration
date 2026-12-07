@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { DeviceMigrationIconComponent } from './device-migration-icon.component';
 
@@ -35,6 +35,7 @@ import { DeviceMigrationIconComponent } from './device-migration-icon.component'
   selector: 'c8y-navigator-icon',
   standalone: true,
   imports: [DeviceMigrationIconComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<c8y-device-migration-icon class="icon"></c8y-device-migration-icon>`
 })
 export class DeviceMigrationNavigatorIconComponent {}

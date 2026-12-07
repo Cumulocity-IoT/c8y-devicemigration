@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CellRendererContext } from '@c8y/ngx-components';
 
 import type { GridRow } from './rows';
@@ -22,6 +22,7 @@ import type { GridRow } from './rows';
 @Component({
   selector: 'c8y-device-migration-timestamp-cell',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `{{ formatted() }}`
 })
 export class TimestampCellComponent {

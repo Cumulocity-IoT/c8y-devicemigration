@@ -204,12 +204,15 @@ new objects, so migrating the same hierarchy twice produces two copies.
 
 Plugin versions are built with:
 
-| | 0.5.0 to 1.0.0 | 1.1.0 and later |
-| --- | --- | --- |
-| Angular | 21.x | 21.x |
-| WebSDK | 1024.16.12 | 1024.23.0 |
-| node | 20.19 or newer | 20.19 to 24 |
-| npm | 10.x | 11.x |
+| | 0.5.0 to 1.0.0 | 1.1.0 | 1.2.0 and later |
+| --- | --- | --- | --- |
+| Angular | 21.x | 21.x | 22.x |
+| WebSDK | 1024.16.12 | 1024.23.0 | 1025.15.10 |
+| node | 20.19 or newer | 20.19 to 24 | 22.22.3+, 24.15+ or 26+ |
+| npm | 10.x | 11.x | 11.x |
+
+1.2.0 and later need an application on Web SDK 1025 or later. For an application
+still on 1024, install 1.1.0.
 
 ## How to start
 

@@ -12,6 +12,7 @@
     "sourceMap": true,
     "declaration": false,
     "experimentalDecorators": true,
+    "noUncheckedSideEffectImports": false,
     "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",

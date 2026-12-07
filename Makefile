@@ -321,7 +321,7 @@ dist:
 # --- the user interface -------------------------------------------------------
 #
 # An Angular plugin, installable into Administration or any other application.
-# The 1024 Web SDK builds with the Angular CLI and @c8y/devkit's builders;
+# The Web SDK builds with the Angular CLI and @c8y/devkit's builders;
 # c8ycli is gone, and c8y-toolkit only deploys.
 #
 # Everything here degrades gracefully when the dependencies are not installed,
