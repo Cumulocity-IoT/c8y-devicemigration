@@ -34,7 +34,7 @@ ENV PATH=$PATH:/usr/local/go/bin:/home/node/go/bin
 
 # shellcheck, the exact version CI pins (Makefile: SHELLCHECK_VERSION) - a
 # missing one would make `make lint` silently skip.
-ARG SHELLCHECK_VERSION=0.11.0
+ARG SHELLCHECK_VERSION=0.12.0
 RUN arch=$([ "$TARGETARCH" = "arm64" ] && echo aarch64 || echo x86_64) \
 	&& curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.${arch}.tar.xz" \
 	| tar -xJ -C /tmp \

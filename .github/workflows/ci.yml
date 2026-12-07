@@ -15,7 +15,7 @@ jobs:
       # keeps CI and local runs in agreement.
       - name: Install shellcheck
         run: |
-          version=0.11.0
+          version=0.12.0
           curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v$version/shellcheck-v$version.linux.x86_64.tar.xz" \
             | tar -xJ
           sudo install "shellcheck-v$version/shellcheck" /usr/local/bin/shellcheck

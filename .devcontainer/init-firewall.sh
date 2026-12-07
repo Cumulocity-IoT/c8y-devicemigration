@@ -196,7 +196,10 @@ fail() {
 	exit 1
 }
 
-dig +time=3 +tries=1 example.com @127.0.0.1 2>/dev/null | grep -q 'status: REFUSED' ||
+# A here-string, not a pipe: under pipefail, grep -q stopping at its first match
+# can kill dig with SIGPIPE and fail a probe that passed (SC2337). A dig that
+# fails prints no REFUSED, so the probe still fails then.
+grep -q 'status: REFUSED' <<<"$(dig +time=3 +tries=1 example.com @127.0.0.1 2>/dev/null)" ||
 	fail "an off-list DNS lookup was not REFUSED - dnsmasq is not filtering"
 
 if curl -s --max-time 5 -o /dev/null https://example.com 2>/dev/null; then

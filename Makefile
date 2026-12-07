@@ -2,7 +2,7 @@
 
 # Pinned so local and CI agree. Older shellcheck (e.g. Ubuntu's 0.9.0) has a
 # cruder reachability analysis and reports differently.
-SHELLCHECK_VERSION   := 0.11.0
+SHELLCHECK_VERSION   := 0.12.0
 
 .PHONY: check lint workflow-lint docs docs-freshness \
 	go-build go-test go-lint install install-completion clean \
