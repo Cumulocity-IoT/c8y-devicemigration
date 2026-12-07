@@ -33,8 +33,7 @@
           "builder": "@c8y/devkit:dev-server",
           "options": {
             "buildTarget": "devicemigration-ui:build",
-            "shell": "administration",
-            "host": "0.0.0.0"
+            "shell": "administration"
           },
           "configurations": {
             "production": {
