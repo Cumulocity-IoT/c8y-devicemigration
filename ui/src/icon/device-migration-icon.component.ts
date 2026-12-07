@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 /**
  * The feature's icon: the artwork, and nothing about where it sits.
@@ -75,6 +75,7 @@ import { Component } from '@angular/core';
       />
     </svg>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       :host {

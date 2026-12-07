@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   BottomDrawerRef,
@@ -122,6 +122,7 @@ const DATA_TYPES = MigrationFlow.DATA_TYPES;
   // The drawer lays its content out as a card, and expects the content to be
   // the card's own contents rather than a box inside it.
   host: { class: 'd-contents' },
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       /* No sizing here. The bottom drawer is the right size by definition, and

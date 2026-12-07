@@ -49,7 +49,7 @@ jobs:
           # Both artefacts carry this version and the microservice manifest is
           # rejected by the platform unless it is SemVer, so it is checked here
           # where the error is easy to find.
-          if ! echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+].*)?$'; then
+          if ! grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+].*)?$' <<<"$version"; then
             echo "::error::'$version' is not a SemVer version, so the microservice manifest would be refused"
             exit 1
           fi

@@ -134,7 +134,7 @@ surface stays one line.
    message, and the extension had to be installed by hand after each rebuild.
 3. The checks all run inside: `make check` — on Linux `make` *is* GNU make.
    Every tool the Makefile can use is baked into the image at CI's own pins
-   (shellcheck 0.11.0, actionlint 1.7.12), deliberately: the Makefile skips
+   (shellcheck 0.12.0, actionlint 1.7.12), deliberately: the Makefile skips
    gracefully when a tool is absent, and a sandbox whose `check` is quieter —
    or merely *different* — than CI would be a trap.
 4. The UI dev server, inside the container:

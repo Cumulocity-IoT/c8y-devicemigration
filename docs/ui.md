@@ -896,20 +896,53 @@ about that configuration are easy to get wrong:
   says nothing about shells. There is no `index` in the build options and no
   `src/index.html`.
 
-### Versions, and one pin worth knowing about
+### Versions, and the pins worth knowing about
 
-The Web SDK is `1024.23.0`, which needs Angular 21 and Node 20.19 to 24 (its
-devkit declares `node <=24`, so Node 26 is out until a newer SDK). Two things
-about the toolchain are not what older examples suggest:
+The Web SDK is `1025.15.10`, the y2027 LTS. It needs Angular 22, TypeScript 6.0
+and Node `^22.22.3`, `^24.15.0` or 26 and later; CI builds on 24. **The plugin
+belongs in applications on Web SDK 1025 or later.** The SDK's own advice is never
+to build against a newer SDK than the application runs, and an Administration
+still on 1024 is exactly that case: [ui/README.md](../ui/README.md) sends those
+tenants to 1.1.0.
+
+Some things about the toolchain are not what older examples suggest:
 
 - **`c8ycli` no longer exists.** Building is `ng build` with `@c8y/devkit`'s
   Angular builders; `c8y-toolkit` only deploys.
-- **`monaco-editor` is pinned to 0.52.2** and must stay pinned. The devkit build
-  always compiles Monaco's workers from paths like
-  `monaco-editor/esm/vs/editor/editor.worker.js`, and from 0.53 Monaco added an
-  `exports` map that rewrites `./X.js` to `./esm/vs/X.js` — so that request
-  resolves to `esm/vs/esm/vs/…` and the build fails on five workers this plugin
-  does not even use.
+- **Every component declares `changeDetection: ChangeDetectionStrategy.Eager`,
+  and a new one has to as well.** Angular 22 makes a component that declares
+  nothing OnPush, and these were written for check-always: the dialogue's state
+  is a plain class, `MigrationFlow`, whose fields change after an `await` with
+  nothing to mark the view dirty. A plugin is built
+  without AOT and compiled by the shell at runtime, so an undeclared component
+  gets the shell's default, whatever Angular this build used.
+- **The SDK's `gettext` comes from `@c8y/ngx-components/gettext`.** The main
+  entry still exports one that type-checks and throws when called, so the
+  mistake passes every check here and shows only in a browser: the navigator
+  entry silently disappears.
+- **`noUncheckedSideEffectImports` is off** in `tsconfig.json`. TypeScript 6
+  turns it on, and then the `.po` imports in `main.ts` fail with TS2882: the
+  compiler cannot see the loader that turns a catalogue into JSON.
+- **`ngx-bootstrap` and `rxjs` match `@c8y/ngx-components` exactly.** Any other
+  version installs a second copy next to the SDK's.
+- **`monaco-editor` is pinned to 0.58.0**, the SDK's minimum. This plugin does
+  not use it, but the devkit compiles Monaco's workers into every build by path.
+  That is why 1024 held it at 0.52.2: Monaco 0.53 added an `exports` map that
+  devkit 1024 could not follow. Devkit 1025 builds 0.58. Move it with the SDK,
+  and let the build say whether a newer one works.
+- **`package.json` has two `overrides`, for reasons JSON cannot hold:**
+  - `openapi-typescript` 7.13, the newest, still declares a TypeScript 5 peer.
+    It runs on 6.0 (`ui-types-freshness` regenerates byte-identical types on
+    every run), so the override hands it the project's TypeScript rather than
+    failing the install.
+  - `monaco-editor` 0.58 pins DOMPurify 3.4.17, inside the range of a high
+    severity advisory. The override gives it the 3.5 the SDK already uses: one
+    copy, and no `npm audit --omit=dev` finding. Drop it once Monaco moves its
+    own pin.
+- **Two build warnings are expected:** `@c8y/bootstrap` and `monaco-editor`
+  "cannot be resolved for module federation sharing". The devkit looks each
+  shared package up through its `package.json`, which neither exports, so it
+  leaves them unshared. This plugin imports neither.
 
 ## What is not here
 

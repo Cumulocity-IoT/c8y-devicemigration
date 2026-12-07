@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CoreModule } from '@c8y/ngx-components';
 
@@ -18,6 +18,7 @@ import { TrustService } from './trust.service';
   selector: 'c8y-device-migration-trust',
   standalone: true,
   imports: [CommonModule, CoreModule, FormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './register-certificate.component.html'
 })
 export class RegisterCertificateComponent {

@@ -27,14 +27,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Go, the exact version go.mod names. GOTOOLCHAIN=local in the container env
 # forbids auto-downloading a newer one through the firewall, so what is here is
 # what runs.
-ARG GO_VERSION=1.27.3
+ARG GO_VERSION=1.27.4
 RUN curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-${TARGETARCH}.tar.gz" \
 	| tar -C /usr/local -xz
 ENV PATH=$PATH:/usr/local/go/bin:/home/node/go/bin
 
 # shellcheck, the exact version CI pins (Makefile: SHELLCHECK_VERSION) - a
 # missing one would make `make lint` silently skip.
-ARG SHELLCHECK_VERSION=0.11.0
+ARG SHELLCHECK_VERSION=0.12.0
 RUN arch=$([ "$TARGETARCH" = "arm64" ] && echo aarch64 || echo x86_64) \
 	&& curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.${arch}.tar.xz" \
 	| tar -xJ -C /tmp \

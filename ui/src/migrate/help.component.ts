@@ -1,4 +1,4 @@
-import { Component, Input, type TemplateRef } from '@angular/core';
+import { Component, Input, type TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { PopoverModule } from 'ngx-bootstrap/popover';
 
 /**
@@ -27,6 +27,7 @@ import { PopoverModule } from 'ngx-bootstrap/popover';
   selector: 'c8y-device-migration-help',
   standalone: true,
   imports: [PopoverModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       class="btn-help btn-help--sm"

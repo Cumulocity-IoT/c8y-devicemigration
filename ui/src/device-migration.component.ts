@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CoreModule } from '@c8y/ngx-components';
 
 import { AvailabilityService } from './api/availability.service';
@@ -24,6 +24,7 @@ import { RegisterCertificateComponent } from './trust/register-certificate.compo
   selector: 'c8y-device-migration-page',
   standalone: true,
   imports: [CommonModule, CoreModule, HistoryComponent, RegisterCertificateComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (reachable() === undefined) {
       <!--

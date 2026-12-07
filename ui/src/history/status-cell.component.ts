@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CellRendererContext } from '@c8y/ngx-components';
 
 import type { GridRow } from './rows';
@@ -22,6 +22,7 @@ import type { GridRow } from './rows';
 @Component({
   selector: 'c8y-device-migration-status-cell',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (row(); as r) {
       <span [class]="r.statusClass" [title]="tooltip(r)">{{ r.status }}</span>

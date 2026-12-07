@@ -1,5 +1,8 @@
 import { Injectable } from '@angular/core';
-import { gettext, NavigatorNode, type NavigatorNodeFactory } from '@c8y/ngx-components';
+import { NavigatorNode, type NavigatorNodeFactory } from '@c8y/ngx-components';
+// Its own entry point since Web SDK 1025. The main entry still exports a
+// `gettext` that type-checks, and throws when it is called.
+import { gettext } from '@c8y/ngx-components/gettext';
 
 import { AvailabilityService } from './api/availability.service';
 import { DeviceMigrationNavigatorIconComponent } from './icon/navigator-icon.component';

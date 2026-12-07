@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit, signal } from '@angular/core';
+import { Component, Input, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CoreModule } from '@c8y/ngx-components';
 
 import { type Job } from '../api/client';
@@ -30,6 +30,7 @@ import { MigrationService } from '../api/migration.service';
   selector: 'c8y-device-migration-collection-progress',
   standalone: true,
   imports: [CommonModule, CoreModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (failed()) {
       <span class="text-muted">

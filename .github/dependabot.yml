@@ -1,0 +1,88 @@
+# Version updates. Security updates are switched on separately, in the
+# repository settings, and do not need this file.
+#
+# Weekly, grouped, and seven days behind a release: one pull request per
+# ecosystem in a normal week, and a release that is pulled within days of
+# publishing never reaches this repository. The cooldown does not delay
+# security updates.
+#
+# Some versions move only together and only by hand, so they are ignored here:
+# the Cumulocity Web SDK decides the Angular, TypeScript, zone.js, rxjs and
+# ngx-bootstrap versions, and go-c8y decides resty's. The Go toolchain (go.mod,
+# CI, both Dockerfiles) and the tool pins in ci.yml, the Makefile and the
+# devcontainer are not covered by Dependabot at all.
+version: 2
+
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+    groups:
+      go-modules:
+        update-types: [minor, patch]
+    ignore:
+      # Unreleased v2, pinned to a commit on a branch: it has no tags for
+      # Dependabot to follow, and moving it is a code change.
+      - dependency-name: github.com/reubenmiller/go-c8y/v2
+      # Pinned to the commit go-c8y itself requires; it moves with go-c8y.
+      - dependency-name: resty.dev/v3
+      # pflag 1.1.0 prints every boolean flag as --force[=true|false], which
+      # changes the help of every command and docs/cli.md. Held at 1.0.10,
+      # the version cobra, viper and go-c8y ask for; patches still come in.
+      - dependency-name: github.com/spf13/pflag
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+
+  - package-ecosystem: npm
+    directory: /ui
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+    # A dependency goes into the first group it matches.
+    groups:
+      angular:
+        patterns: ["@angular/*", "@angular-devkit/*"]
+      cumulocity-web-sdk:
+        patterns: ["@c8y/*"]
+      npm-minor-and-patch:
+        patterns: ["*"]
+        # The devkit compiles Monaco's workers by path, and a Monaco minor has
+        # moved them before. On its own, so the build can judge it alone.
+        exclude-patterns: ["monaco-editor"]
+        update-types: [minor, patch]
+    ignore:
+      # A Web SDK major (1025 -> 1026) brings an Angular major with it, and
+      # with that TypeScript and zone.js. One planned upgrade, not four PRs.
+      - dependency-name: "@c8y/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@angular/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@angular-devkit/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: zone.js
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Pinned to exactly what @c8y/ngx-components requires. Anything else
+      # installs a second copy next to the SDK's.
+      - dependency-name: ngx-bootstrap
+      - dependency-name: rxjs
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]

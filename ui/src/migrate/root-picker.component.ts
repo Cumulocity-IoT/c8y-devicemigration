@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FetchClient, InventoryService } from '@c8y/client';
 import { CoreModule, InventorySearchService } from '@c8y/ngx-components';
 import {
@@ -57,6 +57,7 @@ import { chosenRoot, type AssetSelection, type ChosenRoot } from './selection';
     GroupNodeService,
     DeviceGroupService
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (tenant) {
       <c8y-asset-selector
