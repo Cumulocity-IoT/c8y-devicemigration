@@ -29,7 +29,7 @@
     "monaco-editor": "0.58.0",
     "ngx-bootstrap": "22.0.0",
     "rxjs": "7.8.2",
-    "zone.js": "^0.16.0"
+    "zone.js": "^0.16.4"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^22.0.0",
